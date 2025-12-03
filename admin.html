@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Villa Luz</title>
+    <link rel="stylesheet" href="panel-admin.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="loginScreen" class="login-container">
+            <h2>Acceso al Administrador</h2>
+            <input type="password" id="passwordInput" placeholder="Contraseña">
+            <button onclick="login()">Ingresar</button>
+            <p id="loginMessage" class="error-message"></p>
+        </div>
+
+        <div id="adminPanel" class="admin-panel" style="display:none;">
+            <header class="admin-header">
+                <h1>Gestión de Cupones 🎟️</h1>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </header>
+            
+            <div class="control-actions">
+                <button class="btn-crear" onclick="abrirModalCrear()">
+                    <i class="fa-solid fa-circle-plus"></i> Crear Nuevo Cupón
+                </button>
+                <div class="admin-note">
+                    * Los cambios se guardan automáticamente y se reflejan en la web.
+                </div>
+            </div>
+
+            <div id="listaCuponesAdmin" class="cupones-grid">
+                </div>
+        </div>
+    </div>
+
+    <div id="modalCupon" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="cerrarModal()">&times;</span>
+            <h3 id="modalTitle">Crear Nuevo Cupón</h3>
+            
+            <form id="cuponForm">
+                <input type="hidden" id="editIndex"> <label for="tituloInput">Título del Cupón (Ej: Opción 1):</label>
+                <input type="text" id="tituloInput" required>
+
+                <label for="descripcionInput">Descripción (1 punto por línea):</label>
+                <textarea id="descripcionInput" rows="5" required></textarea>
+
+                <label for="precioInput">Precio (Solo números, ej: 132000):</label>
+                <input type="number" id="precioInput" required>
+
+                <button type="button" onclick="guardarDatosCupon()">Guardar Cupón</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="panel-cupones.js"></script> 
+</body>
+</html>
